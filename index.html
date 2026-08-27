@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HandMeUps | Vintage Finds & Secondhand Treasures</title>
+  <meta
+    name="description"
+    content="HandMeUps is a curated resale shop for vintage, pre-loved, and one-of-a-kind finds. Shop our current selection on eBay."
+  >
+
+  <style>
+    :root {
+      --paper: #f7f1e6;
+      --paper-deep: #ede1cc;
+      --ink: #25221d;
+      --muted: #676057;
+      --rust: #a64c2e;
+      --rust-dark: #82371f;
+      --gold: #d6a451;
+      --moss: #4d6550;
+      --line: rgba(37, 34, 29, 0.16);
+      --shadow: 0 18px 45px rgba(56, 42, 27, 0.12);
+      --display: Georgia, "Times New Roman", serif;
+      --body: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(214, 164, 81, 0.15), transparent 25rem),
+        radial-gradient(circle at 90% 40%, rgba(77, 101, 80, 0.12), transparent 22rem),
+        var(--paper);
+      font-family: var(--body);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: clamp(1.55rem, 4vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.07em;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--rust);
+    }
+
+    .nav-link {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--rust);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: clamp(2.5rem, 7vw, 6rem);
+      min-height: 680px;
+      padding: 4.5rem 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 1rem;
+      color: var(--rust);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 2.2rem;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      line-height: 1;
+    }
+
+    h1 {
+      max-width: 9ch;
+      margin: 0;
+      font-size: clamp(3.4rem, 8vw, 6.8rem);
+      font-weight: 700;
+      letter-spacing: -0.075em;
+    }
+
+    .hero h1 em {
+      color: var(--rust);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      max-width: 36rem;
+      margin: 1.75rem 0 2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.14rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.2rem;
+      padding: 0.8rem 1.2rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .button:hover,
+    .button:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #fff;
+      background: var(--rust);
+      box-shadow: 0 10px 22px rgba(130, 55, 31, 0.22);
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
+      background: var(--rust-dark);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .button-secondary:hover,
+    .button-secondary:focus-visible {
+      border-color: var(--moss);
+      background: rgba(77, 101, 80, 0.08);
+    }
+
+    .small-note {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .hero-art {
+      position: relative;
+      min-height: 450px;
+    }
+
+    .card {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(37, 34, 29, 0.16);
+      box-shadow: var(--shadow);
+    }
+
+    .card-main {
+      inset: 2.25rem 1rem 1rem 2.25rem;
+      overflow: hidden;
+      border-radius: 18rem 18rem 1.4rem 1.4rem;
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.38), transparent),
+        #c98b5b;
+    }
+
+    .card-main::before {
+      position: absolute;
+      width: 190px;
+      height: 240px;
+      border: 18px solid rgba(255, 245, 226, 0.75);
+      border-radius: 48% 48% 16% 16%;
+      transform: translateY(80px);
+      content: "";
+    }
+
+    .card-main::after {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 72px;
+      height: 82px;
+      border: 11px solid rgba(255, 245, 226, 0.75);
+      border-bottom: 0;
+      border-radius: 40px 40px 0 0;
+      transform: translateX(-50%);
+      content: "";
+    }
+
+    .tag {
+      position: absolute;
+      z-index: 2;
+      padding: 0.7rem 0.85rem;
+      border-radius: 0.25rem;
+      background: #f9eabe;
+      box-shadow: 0 8px 18px rgba(56, 42, 27, 0.15);
+      color: #4f3820;
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-style: italic;
+      transform: rotate(-8deg);
+    }
+
+    .tag-top {
+      top: 1.3rem;
+      left: 0;
+    }
+
+    .tag-bottom {
+      right: 0;
+      bottom: 1.8rem;
+      transform: rotate(7deg);
+    }
+
+    .sticker {
+      position: absolute;
+      z-index: 2;
+      right: 1.2rem;
+      top: 1rem;
+      display: grid;
+      width: 94px;
+      height: 94px;
+      place-items: center;
+      border: 1px solid rgba(37, 34, 29, 0.15);
+      border-radius: 50%;
+      background: var(--moss);
+      box-shadow: var(--shadow);
+      color: #f7f1e6;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(12deg);
+    }
+
+    .values {
+      padding: 1.2rem 0 5rem;
+    }
+
+    .section-heading {
+      max-width: 42rem;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      letter-spacing: -0.06em;
+    }
+
+    .section-heading p {
+      margin: 1rem auto 0;
+      color: var(--muted);
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .value {
+      min-height: 210px;
+      padding: 1.6rem;
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    .value:nth-child(2) {
+      background: #dce4d3;
+    }
+
+    .value:nth-child(3) {
+      background: #f3d4b1;
+    }
+
+    .value-number {
+      display: block;
+      color: var(--rust);
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    .value h3 {
+      margin: 2.2rem 0 0.75rem;
+      font-size: 1.7rem;
+      letter-spacing: -0.04em;
+    }
+
+    .value p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .shop-callout {
+      padding: 5.5rem 0;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .shop-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .shop-callout .eyebrow {
+      color: var(--gold);
+    }
+
+    .shop-callout h2 {
+      max-width: 11ch;
+    }
+
+    .shop-callout p:not(.eyebrow) {
+      max-width: 37rem;
+      margin: 1rem 0 0;
+      color: rgba(247, 241, 230, 0.72);
+    }
+
+    .shop-callout .button-primary {
+      color: var(--ink);
+      background: var(--gold);
+      white-space: nowrap;
+    }
+
+    .shop-callout .button-primary:hover,
+    .shop-callout .button-primary:focus-visible {
+      background: #e5bb70;
+    }
+
+    footer {
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-inner a {
+      text-decoration: none;
+    }
+
+    .footer-inner a:hover,
+    .footer-inner a:focus-visible {
+      color: var(--rust);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 4rem 0 3rem;
+      }
+
+      .hero-art {
+        min-height: 370px;
+        max-width: 480px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shop-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .shop-callout .button {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .container {
+        width: min(100% - 1.5rem, 1120px);
+      }
+
+      .nav-link {
+        font-size: 0.8rem;
+      }
+
+      .card-main {
+        inset: 2rem 0.2rem 0.4rem 1.2rem;
+      }
+
+      .sticker {
+        width: 78px;
+        height: 78px;
+        right: 0;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./">Hand<span>Me</span>Ups</a>
+
+      <a
+        class="nav-link"
+        href="https://www.ebay.com/usr/handmeupsndowns"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Shop on eBay ↗
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <p class="eyebrow">Vintage · Resale · Unexpected finds</p>
+
+        <h1>Good things deserve a <em>next chapter.</em></h1>
+
+        <p class="hero-copy">
+          HandMeUps is a small resale shop for character-filled pieces,
+          pre-loved favorites, and one-of-a-kind finds looking for a new home.
+        </p>
+
+        <div class="actions">
+          <a
+            class="button button-primary"
+            href="https://www.ebay.com/usr/handmeupsndowns"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Browse the eBay shop ↗
+          </a>
+
+          <a class="button button-secondary" href="#about">
+            Meet HandMeUps
+          </a>
+        </div>
+
+        <p class="small-note">
+          Inventory is always changing — see eBay for what is available now.
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="card card-main"></div>
+        <div class="tag tag-top">previously loved</div>
+        <div class="sticker">Find<br>your<br>next</div>
+        <div class="tag tag-bottom">one of one</div>
+      </div>
+    </section>
+
+    <section class="container values" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">The HandMeUps way</p>
+        <h2>Secondhand, thoughtfully chosen.</h2>
+        <p>
+          We believe the best finds have history, personality, and plenty of
+          life left in them.
+        </p>
+      </div>
+
+      <div class="value-grid">
+        <article class="value">
+          <span class="value-number">01</span>
+          <h3>Worth another look</h3>
+          <p>
+            Interesting, useful, and distinctive items deserve to be discovered
+            again—not forgotten.
+          </p>
+        </article>
+
+        <article class="value">
+          <span class="value-number">02</span>
+          <h3>Always changing</h3>
+          <p>
+            Every shop visit can bring something new. Once a piece is gone,
+            the next great find is waiting.
+          </p>
+        </article>
+
+        <article class="value">
+          <span class="value-number">03</span>
+          <h3>Ready for you</h3>
+          <p>
+            Browse the current selection, find a favorite, and give something
+            good its next home.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shop-callout">
+      <div class="container shop-inner">
+        <div>
+          <p class="eyebrow">Current inventory</p>
+          <h2>Find your next favorite.</h2>
+          <p>
+            The newest HandMeUps listings live on eBay. Browse what is
+            available today and check back often for fresh finds.
+          </p>
+        </div>
+
+        <a
+          class="button button-primary"
+          href="https://www.ebay.com/usr/handmeupsndowns"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Shop HandMeUps on eBay ↗
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 HandMeUps. All rights reserved.</span>
+      <a
+        href="https://www.ebay.com/usr/handmeupsndowns"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        handmeupsndowns on eBay ↗
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
